@@ -1,3 +1,4 @@
+
 {
   "name": "gamx",
   "version": "1.6.0",
@@ -15,6 +16,9 @@
     "electron": "45.6.0",
     "electron-builder": "^26.0.12"
   },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3"
+  },
   "build": {
     "appId": "studio.finnterprise.gamx",
     "productName": "gamX",
@@ -27,6 +31,7 @@
       "preload.js",
       "src/**/*",
       "assets/**/*",
+      "adblock/**/*",
       "package.json"
     ],
     "win": {
