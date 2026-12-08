@@ -1,3 +1,4 @@
+
 'use strict';
 
 const {
@@ -88,6 +89,46 @@ function isOutlookOrigin(value) {
 
 function isSteamProtocol(value) {
   return /^steam:\/\/(?:run|rungameid|install|openurl|url|connect|joinlobby)\//i.test(String(value || ''));
+}
+
+// Conservative popup classification:
+// Only HTTPS popups opened by the exact same HTTPS origin are eligible
+// for a user confirmation. This is not a guarantee that the site is harmless.
+function isSafePopupUrl(openerUrl, popupUrl) {
+  try {
+    const opener = new URL(String(openerUrl || ''));
+    const target = new URL(String(popupUrl || ''));
+
+    if (opener.protocol !== 'https:' || target.protocol !== 'https:') return false;
+    if (opener.username || opener.password || target.username || target.password) return false;
+    if (opener.origin !== target.origin) return false;
+
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function askBeforeOpeningPopup(targetUrl) {
+  if (!mainWindow || mainWindow.isDestroyed()) return;
+
+  dialog.showMessageBox(mainWindow, {
+    type: 'question',
+    buttons: ['Open link', 'Block'],
+    defaultId: 1,
+    cancelId: 1,
+    title: 'Pop-up blocked',
+    message: 'Would you like to open this link?',
+    detail: targetUrl,
+    noLink: true
+  }).then((result) => {
+    if (result.response !== 0) return;
+
+    const target = safeUrl(targetUrl);
+    if (target) createTab(target);
+  }).catch((error) => {
+    console.warn('Popup confirmation failed:', error);
+  });
 }
 
 async function confirmOpenSteamApp(protocolUrl) {
@@ -423,52 +464,33 @@ function wireTab(tab) {
     sendState();
   });
 
-  // Let game and sign-in popups open as real secure windows. Ordinary new-tab
-  // links remain tabs in gamX.
-  contents.setWindowOpenHandler(({ url, disposition }) => {
+  // Every popup is denied by Chromium. Only a same-origin HTTPS popup
+  // receives a confirmation dialog; all other popups are blocked immediately.
+  contents.setWindowOpenHandler(({ url }) => {
     if (!isHttpUrl(url)) {
       if (isSteamProtocol(url)) confirmOpenSteamApp(url);
       else if (/^mailto:/i.test(url)) openMailtoInOutlook(url);
       return { action: 'deny' };
     }
-    if (disposition === 'new-window') {
-      return {
-        action: 'allow',
-        overrideBrowserWindowOptions: {
-          width: 1180,
-          height: 820,
-          minWidth: 760,
-          minHeight: 540,
-          autoHideMenuBar: true,
-          icon: path.join(__dirname, 'assets', 'baum-icon.ico'),
-          webPreferences: {
-            partition: PARTITION,
-            contextIsolation: true,
-            nodeIntegration: false,
-            sandbox: true,
-            backgroundThrottling: false
-          }
-        }
-      };
+
+    const openerUrl = contents.getURL();
+
+    if (isSafePopupUrl(openerUrl, url)) {
+      askBeforeOpeningPopup(url);
+    } else {
+      console.warn('Blocked untrusted or unknown popup:', url);
     }
-    const target = safeUrl(url);
-    if (target) createTab(target);
+
     return { action: 'deny' };
   });
 
-  contents.on('did-create-window', (popup) => {
-    popup.setMenuBarVisibility(false);
-    const popupUrl = popup.webContents.getURL();
-    applySiteUserAgent(popup.webContents, popupUrl || contents.getURL());
-    popup.webContents.on('will-navigate', (_event, targetUrl) => applySiteUserAgent(popup.webContents, targetUrl));
-    popup.on('page-title-updated', () => {});
-  });
   contents.on('will-navigate', (event, url) => {
     if (isHttpUrl(url)) return;
     event.preventDefault();
     if (isSteamProtocol(url)) confirmOpenSteamApp(url);
     else if (/^mailto:/i.test(url)) openMailtoInOutlook(url);
   });
+
   contents.on('enter-html-full-screen', () => setGameMode(true, true));
   contents.on('leave-html-full-screen', () => setGameMode(false, true));
 
