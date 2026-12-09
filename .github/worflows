@@ -1,0 +1,42 @@
+name: Build Baumsuche Portable EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows Portable
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: Baumsuche
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build Baumsuche Portable
+        run: npm run dist:portable
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Baumsuche-Portable-Windows-x64
+          path: Baumsuche/release/*.exe
+          if-no-files-found: error
+          retention-days: 30
