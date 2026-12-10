@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self';">
+  <title>PixelBrowser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app-shell">
+    <header class="browser-header">
+      <div class="tab-strip">
+        <div class="brand drag-region" aria-label="PixelBrowser">
+          <img src="../assets/favicon-32.png" alt="" class="brand-icon">
+          <span class="brand-name">PixelBrowser</span>
+        </div>
+        <div id="tabs" class="tabs" role="tablist" aria-label="Browser tabs"></div>
+        <button class="add-tab" id="new-tab" title="New tab (Ctrl+T)" aria-label="New tab">+</button>
+        <div class="window-controls">
+          <button class="window-button" id="minimize" aria-label="Minimize">−</button>
+          <button class="window-button" id="maximize" aria-label="Maximize">□</button>
+          <button class="window-button close-window" id="close-window" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <div class="navigation-row">
+        <div class="navigation-buttons">
+          <button class="tool-button" id="back" title="Back (Alt+Left)" aria-label="Back"><img src="../assets/icons/back.png" alt=""></button>
+          <button class="tool-button" id="forward" title="Forward (Alt+Right)" aria-label="Forward"><img src="../assets/icons/forward.png" alt=""></button>
+          <button class="tool-button" id="reload" title="Reload (Ctrl+R)" aria-label="Reload"><img src="../assets/icons/reload.png" alt=""></button>
+          <button class="tool-button home-button" id="home" title="New tab" aria-label="Home"><img src="../assets/icons/home.png" alt=""></button>
+        </div>
+        <form id="address-form" class="address-shell" autocomplete="off">
+          <span class="address-mark" aria-hidden="true">◈</span>
+          <input id="address" type="text" spellcheck="false" placeholder="Search or enter address" aria-label="Search or enter a web address">
+          <button type="button" id="bookmark" class="address-action" title="Bookmark this page" aria-label="Bookmark this page"><img src="../assets/icons/bookmark.png" alt=""></button>
+        </form>
+        <div class="right-tools">
+          <button class="tool-button service-tool" id="steam-button" title="Open Steam Store in PixelBrowser" aria-label="Open Steam"><img src="../assets/icons/steam.svg" alt=""></button>
+          <button class="tool-button service-tool" id="outlook-button" title="Open Outlook in PixelBrowser" aria-label="Open Outlook"><img src="../assets/icons/outlook.svg" alt=""></button>
+          <button class="tool-button" id="game-center-button" title="Gaming Hall (F8)" aria-label="Gaming Hall"><img src="../assets/icons/gamepad.png" alt=""></button>
+          <button class="tool-button" id="downloads" title="Downloads" aria-label="Downloads"><img src="../assets/icons/download.png" alt=""></button>
+          <button class="tool-button" id="settings" title="Settings" aria-label="Settings"><img src="../assets/icons/settings.png" alt=""></button>
+        </div>
+      </div>
+
+      <div class="bookmark-row" id="bookmark-row">
+        <span class="bookmark-label">FAVORITES</span>
+        <div id="bookmarks" class="bookmark-items"></div>
+        <button id="manage-bookmarks" class="manage-bookmarks" type="button">Manage</button>
+      </div>
+    </header>
+
+    <main id="start-page" class="start-page">
+      <section class="newtab-content">
+        <div class="start-brand">
+          <img src="../assets/pixelbrowser-icon.png" alt="" class="start-tree">
+          <div>
+            <div class="start-brand-name">PixelBrowser</div>
+            <div class="start-brand-caption">A simpler way to explore.</div>
+          </div>
+        </div>
+        <form id="start-search-form" class="start-search" autocomplete="off">
+          <span class="start-search-icon" aria-hidden="true">⌕</span>
+          <input id="start-search" type="text" placeholder="Search the web or enter an address" aria-label="Search the web">
+          <span id="start-engine-label" class="start-engine-label">Google</span>
+          <button type="submit" aria-label="Search">→</button>
+        </form>
+        <div class="quick-links-heading"><span>SERVICES &amp; GAMES</span><i></i></div>
+        <div class="quick-links">
+          <button class="quick-link" data-url="https://www.google.com"><span class="quick-symbol google-symbol">G</span><span>Google</span></button>
+          <button class="quick-link" data-url="https://www.youtube.com"><span class="quick-symbol youtube-symbol">▶</span><span>YouTube</span></button>
+          <button class="quick-link" data-url="https://www.wikipedia.org"><span class="quick-symbol wiki-symbol">W</span><span>Wikipedia</span></button>
+          <button class="quick-link" data-url="https://github.com"><span class="quick-symbol github-symbol">⌘</span><span>GitHub</span></button>
+          <button class="quick-link" id="gfn-quick-link"><span class="quick-symbol game-symbol"><img src="../assets/icons/gamepad.png" alt=""></span><span>GeForce NOW</span></button>
+          <button class="quick-link" data-service="steam"><span class="quick-symbol service-symbol"><img src="../assets/icons/steam.svg" alt=""></span><span>Steam</span></button>
+          <button class="quick-link" data-service="outlook"><span class="quick-symbol service-symbol"><img src="../assets/icons/outlook.svg" alt=""></span><span>Outlook</span></button>
+        </div>
+        <div class="newtab-bottom"><span>MEDIEVAL PIXEL EDITION</span><span>F8 · GAMING HALL</span></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="settings-dialog" class="dialog-backdrop" hidden>
+      <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <header class="dialog-header">
+          <div class="dialog-title-group">
+            <img src="../assets/favicon-32.png" alt="" class="settings-icon">
+            <div><span class="dialog-kicker">PixelBrowser · VERSION 1.6</span><h2 id="settings-title">Settings</h2></div>
+          </div>
+          <button id="close-settings" class="dialog-close" aria-label="Close settings">×</button>
+        </header>
+
+        <section class="settings-section">
+          <div class="section-title">SEARCH</div>
+          <label class="setting-row" for="search-engine">
+            <span><b>Search engine</b><small>Choose which service is used when you search from the address bar.</small></span>
+            <select id="search-engine">
+              <option value="google">Google</option>
+              <option value="bing">Bing</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="ecosia">Ecosia</option>
+              <option value="yahoo">Yahoo</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-title">BROWSER DATA</div>
+          <div class="data-row">
+            <div><b>Import favorites</b><small>Bring bookmarks from Edge, Chrome or another browser using an HTML or JSON file.</small></div>
+            <button id="import-bookmarks" class="settings-button" type="button">Import</button>
+          </div>
+          <div class="data-row">
+            <div><b>Export favorites</b><small>Save your PixelBrowser bookmarks as an HTML file.</small></div>
+            <button id="export-bookmarks" class="settings-button" type="button">Export</button>
+          </div>
+          <div class="data-row data-row-danger">
+            <div><b>Clear browsing data</b><small>Remove cookies, cache and website storage. This signs you out of websites. Favorites stay safe.</small></div>
+            <button id="clear-browser-data" class="settings-button danger-button" type="button">Clear data</button>
+          </div>
+          <p class="settings-note">Saved passwords and payment details are not imported or stored by PixelBrowser.</p>
+        </section>
+
+        <section class="settings-section settings-about">
+          <div class="section-title">SHORTCUTS</div>
+          <div class="shortcut-grid">
+            <div><span>New tab</span><kbd>Ctrl + T</kbd></div>
+            <div><span>Address bar</span><kbd>Ctrl + L</kbd></div>
+            <div><span>Bookmark page</span><kbd>Ctrl + D</kbd></div>
+            <div><span>Gaming Hall</span><kbd>F8</kbd></div>
+            <div><span>Fullscreen</span><kbd>F11</kbd></div>
+            <div><span>Steam</span><kbd>Services menu</kbd></div>
+            <div><span>Outlook</span><kbd>Services menu</kbd></div>
+            <div><span>Close tab</span><kbd>Ctrl + W</kbd></div>
+          </div>
+        </section>
+        <footer class="settings-footer"><span>PixelBrowser Gaming &amp; Services 1.6</span><span>Made with pixel roots</span></footer>
+      </section>
+    </div>
+
+    <div id="gaming-dialog" class="dialog-backdrop" hidden>
+      <section class="gaming-dialog" role="dialog" aria-modal="true" aria-labelledby="gaming-title">
+        <button id="close-gaming" class="dialog-close" aria-label="Close">×</button>
+        <div class="gaming-heading">
+          <img src="../assets/icons/gamepad.png" alt="" class="gaming-emblem">
+          <div><div class="dialog-kicker">PixelBrowser · GAME MODE</div><h2 id="gaming-title">Gaming Hall</h2><p class="dialog-copy">Choose a game or check your controller.</p></div>
+        </div>
+        <div class="gaming-actions">
+          <button class="gaming-action primary" id="launch-geforce-now"><span class="gaming-action-icon">▶</span><span><b>Launch GeForce NOW</b><small>Opens inside PixelBrowser</small></span><span class="gaming-action-arrow">→</span></button>
+          <button class="gaming-action" id="launch-steam-from-gaming"><span class="gaming-action-icon"><img src="../assets/icons/steam.svg" alt=""></span><span><b>Open Steam Store</b><small>Store, library links and Steam Community</small></span><span class="gaming-action-arrow">→</span></button>
+          <button class="gaming-action" id="browser-game-mode"><span class="gaming-action-icon">⛶</span><span><b>Fullscreen Game Mode</b><small>Hide browser controls and keep the PC awake</small></span><span class="gaming-action-arrow">→</span></button>
+        </div>
+        <div class="gamepad-panel">
+          <div class="gamepad-panel-heading"><span>CONTROLLER CHECK</span><button id="refresh-gamepads" type="button">SCAN</button></div>
+          <div id="gamepad-status" class="gamepad-status"><span class="status-dot"></span><b>No controller detected</b></div>
+          <p id="gamepad-details" class="gamepad-details">Connect an Xbox, PlayStation or compatible controller and press a button.</p>
+          <div id="gamepad-buttons" class="gamepad-buttons" aria-live="polite"></div>
+        </div>
+        <div class="gaming-footer"><span><kbd>F8</kbd> Gaming Hall</span><span><kbd>F11</kbd> Fullscreen</span></div>
+      </section>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
