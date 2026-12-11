@@ -7,8 +7,8 @@ on:
     branches:
       - main
     paths:
-      - "PixelSuche/**"
-      - ".github/workflows/build-pixelsuche.yml"
+      - "PixelBrowser/**"
+      - ".github/workflows/build-pixelbrowser.yml"
 
 jobs:
   build:
@@ -25,16 +25,16 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        working-directory: PixelSuche
+        working-directory: PixelBrowser
         run: npm install
 
       - name: Build portable EXE
-        working-directory: PixelSuche
+        working-directory: PixelBrowser
         run: npm run dist:portable
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: PixelSuche-Portable-Windows-x64
-          path: PixelSuche/release/*.exe
+          path: PixelBrowser/release/*.exe
           if-no-files-found: error
