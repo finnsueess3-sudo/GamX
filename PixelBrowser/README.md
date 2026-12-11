@@ -1,4 +1,4 @@
-# PixelBrowser Gaming & Services — Pixel Edition 1.6
+# PixelSuche Gaming & Services — Pixel Edition 1.6
 
 A compact Windows desktop browser with an Edge-inspired layout and a restrained medieval pixel-art skin.
 
@@ -26,26 +26,26 @@ The selected engine is saved between launches and is used for text searches from
 Open **Settings → Browser Data** to:
 
 - Import favorites from a Netscape/Edge/Chrome bookmarks HTML export or supported bookmarks JSON file.
-- Export PixelBrowser favorites as a bookmarks HTML file that can be imported into other browsers.
-- Clear cookies, cache and website storage (IndexedDB, local storage, service workers and related site data). This signs you out of websites. PixelBrowser favorites are kept.
+- Export PixelSuche favorites as a bookmarks HTML file that can be imported into other browsers.
+- Clear cookies, cache and website storage (IndexedDB, local storage, service workers and related site data). This signs you out of websites. PixelSuche favorites are kept.
 
-PixelBrowser does not import or store saved passwords, payment information or browser autofill profiles. Browser history is not currently saved as a separate persistent list.
+PixelSuche does not import or store saved passwords, payment information or browser autofill profiles. Browser history is not currently saved as a separate persistent list.
 
 ## Gaming
 
-- **GeForce NOW:** the Gaming Hall button opens `https://play.geforcenow.com/` as a new tab in PixelBrowser (it does not launch Edge or Chrome). The app removes the Electron product token from its user-agent for GeForce NOW, Steam and Outlook pages to improve compatibility. This does not make Electron officially supported by those services. NVIDIA does not officially list Electron among its supported Windows browsers, so the game catalog may load while streaming may still be rejected or fail.
+- **GeForce NOW:** the Gaming Hall button opens `https://play.geforcenow.com/` as a new tab in PixelSuche (it does not launch Edge or Chrome). The app removes the Electron product token from its user-agent for GeForce NOW, Steam and Outlook pages to improve compatibility. This does not make Electron officially supported by those services. NVIDIA does not officially list Electron among its supported Windows browsers, so the game catalog may load while streaming may still be rejected or fail.
 - **Gaming Hall:** press `F8` or use the gamepad button.
 - **Fullscreen Game Mode:** press `F11` to hide browser controls and prevent background throttling while playing.
 - Gamepad diagnostics use Chromium's Gamepad API.
 
 ## Steam and Outlook integration
 
-- **Steam Store:** the toolbar button, Services menu and start-page tile open the official Steam Store website in a PixelBrowser tab.
+- **Steam Store:** the toolbar button, Services menu and start-page tile open the official Steam Store website in a PixelSuche tab.
 - **Steam Community:** available from the Services menu.
-- **Steam game launch links:** `steam://run/` and `steam://rungameid/` links are not silently discarded. PixelBrowser asks before handing the link to the local Steam desktop app. Starting or installing PC games still requires that desktop app and local game files; the Steam website itself is not a cloud PC.
+- **Steam game launch links:** `steam://run/` and `steam://rungameid/` links are not silently discarded. PixelSuche asks before handing the link to the local Steam desktop app. Starting or installing PC games still requires that desktop app and local game files; the Steam website itself is not a cloud PC.
 - **Outlook work/school:** opens `https://outlook.office.com/mail/`.
 - **Outlook personal:** available in the Services menu and opens `https://outlook.live.com/mail/0/`.
-- **Login persistence:** Steam and Outlook use PixelBrowser's persistent browser session. Signing out or clearing browser data removes their site cookies and signs you out.
+- **Login persistence:** Steam and Outlook use PixelSuche's persistent browser session. Signing out or clearing browser data removes their site cookies and signs you out.
 - **Pop-ups:** normal web pop-up windows are allowed.
 - **Email links:** `mailto:` links open a new Outlook compose tab and carry across the recipient, subject, body, CC and BCC when those fields are provided.
 
