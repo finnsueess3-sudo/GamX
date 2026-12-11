@@ -1,5 +1,5 @@
 {
-  "name": "pixelbrowser",
+  "name": "pixelsuche",
   "version": "1.6.0",
   "description": "A medieval forest pixel-art desktop browser with GeForce NOW, Steam, Outlook and browser features.",
   "main": "main.js",
@@ -16,8 +16,8 @@
     "electron-builder": "^26.0.12"
   },
   "build": {
-    "appId": "studio.finnterprise.pixelbrowser",
-    "productName": "PixelBrowser",
+    "appId": "studio.finnterprise.pixelsuche",
+    "productName": "PixelSuche",
     "asar": true,
     "directories": {
       "output": "release"
@@ -38,14 +38,14 @@
           ]
         }
       ],
-      "icon": "assets/pixelbrowser-icon.ico"
+      "icon": "assets/pixelsuche-icon.ico"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "PixelBrowser"
+      "shortcutName": "PixelSuche"
     }
   }
 }
