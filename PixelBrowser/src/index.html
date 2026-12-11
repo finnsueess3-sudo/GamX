@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self';">
-  <title>PixelBrowser</title>
+  <title>PixelSuche</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="app-shell">
     <header class="browser-header">
       <div class="tab-strip">
-        <div class="brand drag-region" aria-label="PixelBrowser">
+        <div class="brand drag-region" aria-label="PixelSuche">
           <img src="../assets/favicon-32.png" alt="" class="brand-icon">
-          <span class="brand-name">PixelBrowser</span>
+          <span class="brand-name">PixelSuche</span>
         </div>
         <div id="tabs" class="tabs" role="tablist" aria-label="Browser tabs"></div>
         <button class="add-tab" id="new-tab" title="New tab (Ctrl+T)" aria-label="New tab">+</button>
@@ -37,8 +37,8 @@
           <button type="button" id="bookmark" class="address-action" title="Bookmark this page" aria-label="Bookmark this page"><img src="../assets/icons/bookmark.png" alt=""></button>
         </form>
         <div class="right-tools">
-          <button class="tool-button service-tool" id="steam-button" title="Open Steam Store in PixelBrowser" aria-label="Open Steam"><img src="../assets/icons/steam.svg" alt=""></button>
-          <button class="tool-button service-tool" id="outlook-button" title="Open Outlook in PixelBrowser" aria-label="Open Outlook"><img src="../assets/icons/outlook.svg" alt=""></button>
+          <button class="tool-button service-tool" id="steam-button" title="Open Steam Store in PixelSuche" aria-label="Open Steam"><img src="../assets/icons/steam.svg" alt=""></button>
+          <button class="tool-button service-tool" id="outlook-button" title="Open Outlook in PixelSuche" aria-label="Open Outlook"><img src="../assets/icons/outlook.svg" alt=""></button>
           <button class="tool-button" id="game-center-button" title="Gaming Hall (F8)" aria-label="Gaming Hall"><img src="../assets/icons/gamepad.png" alt=""></button>
           <button class="tool-button" id="downloads" title="Downloads" aria-label="Downloads"><img src="../assets/icons/download.png" alt=""></button>
           <button class="tool-button" id="settings" title="Settings" aria-label="Settings"><img src="../assets/icons/settings.png" alt=""></button>
@@ -55,9 +55,9 @@
     <main id="start-page" class="start-page">
       <section class="newtab-content">
         <div class="start-brand">
-          <img src="../assets/pixelbrowser-icon.png" alt="" class="start-tree">
+          <img src="../assets/pixelsuche-icon.png" alt="" class="start-tree">
           <div>
-            <div class="start-brand-name">PixelBrowser</div>
+            <div class="start-brand-name">PixelSuche</div>
             <div class="start-brand-caption">A simpler way to explore.</div>
           </div>
         </div>
@@ -88,7 +88,7 @@
         <header class="dialog-header">
           <div class="dialog-title-group">
             <img src="../assets/favicon-32.png" alt="" class="settings-icon">
-            <div><span class="dialog-kicker">PixelBrowser · VERSION 1.6</span><h2 id="settings-title">Settings</h2></div>
+            <div><span class="dialog-kicker">PixelSuche · VERSION 1.6</span><h2 id="settings-title">Settings</h2></div>
           </div>
           <button id="close-settings" class="dialog-close" aria-label="Close settings">×</button>
         </header>
@@ -114,14 +114,14 @@
             <button id="import-bookmarks" class="settings-button" type="button">Import</button>
           </div>
           <div class="data-row">
-            <div><b>Export favorites</b><small>Save your PixelBrowser bookmarks as an HTML file.</small></div>
+            <div><b>Export favorites</b><small>Save your PixelSuche bookmarks as an HTML file.</small></div>
             <button id="export-bookmarks" class="settings-button" type="button">Export</button>
           </div>
           <div class="data-row data-row-danger">
             <div><b>Clear browsing data</b><small>Remove cookies, cache and website storage. This signs you out of websites. Favorites stay safe.</small></div>
             <button id="clear-browser-data" class="settings-button danger-button" type="button">Clear data</button>
           </div>
-          <p class="settings-note">Saved passwords and payment details are not imported or stored by PixelBrowser.</p>
+          <p class="settings-note">Saved passwords and payment details are not imported or stored by PixelSuche.</p>
         </section>
 
         <section class="settings-section settings-about">
@@ -137,7 +137,7 @@
             <div><span>Close tab</span><kbd>Ctrl + W</kbd></div>
           </div>
         </section>
-        <footer class="settings-footer"><span>PixelBrowser Gaming &amp; Services 1.6</span><span>Made with pixel roots</span></footer>
+        <footer class="settings-footer"><span>PixelSuche Gaming &amp; Services 1.6</span><span>Made with pixel roots</span></footer>
       </section>
     </div>
 
@@ -146,10 +146,10 @@
         <button id="close-gaming" class="dialog-close" aria-label="Close">×</button>
         <div class="gaming-heading">
           <img src="../assets/icons/gamepad.png" alt="" class="gaming-emblem">
-          <div><div class="dialog-kicker">PixelBrowser · GAME MODE</div><h2 id="gaming-title">Gaming Hall</h2><p class="dialog-copy">Choose a game or check your controller.</p></div>
+          <div><div class="dialog-kicker">PixelSuche · GAME MODE</div><h2 id="gaming-title">Gaming Hall</h2><p class="dialog-copy">Choose a game or check your controller.</p></div>
         </div>
         <div class="gaming-actions">
-          <button class="gaming-action primary" id="launch-geforce-now"><span class="gaming-action-icon">▶</span><span><b>Launch GeForce NOW</b><small>Opens inside PixelBrowser</small></span><span class="gaming-action-arrow">→</span></button>
+          <button class="gaming-action primary" id="launch-geforce-now"><span class="gaming-action-icon">▶</span><span><b>Launch GeForce NOW</b><small>Opens inside PixelSuche</small></span><span class="gaming-action-arrow">→</span></button>
           <button class="gaming-action" id="launch-steam-from-gaming"><span class="gaming-action-icon"><img src="../assets/icons/steam.svg" alt=""></span><span><b>Open Steam Store</b><small>Store, library links and Steam Community</small></span><span class="gaming-action-arrow">→</span></button>
           <button class="gaming-action" id="browser-game-mode"><span class="gaming-action-icon">⛶</span><span><b>Fullscreen Game Mode</b><small>Hide browser controls and keep the PC awake</small></span><span class="gaming-action-arrow">→</span></button>
         </div>
