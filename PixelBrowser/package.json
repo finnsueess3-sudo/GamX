@@ -38,7 +38,7 @@
           ]
         }
       ],
-      "icon": "assets/pixelsuche-icon.ico"
+      "icon": "assets/pixelbrowser-icon.ico"
     },
     "nsis": {
       "oneClick": false,
