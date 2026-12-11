@@ -22,7 +22,7 @@ let gamepadFrame = 0;
 
 function command(action, payload) {
   return api.command(action, payload).catch((error) => {
-    console.error(`PixelBrowser command failed (${action}):`, error);
+    console.error(`PixelSuche command failed (${action}):`, error);
     showToast('Something went wrong. Please try again.');
   });
 }
@@ -48,7 +48,7 @@ function renderTabs() {
     favicon.className = 'tab-favicon';
     favicon.src = '../assets/favicon-32.png';
     favicon.alt = '';
-    favicon.title = tab.isLoading ? 'Loading' : 'PixelBrowser tab';
+    favicon.title = tab.isLoading ? 'Loading' : 'PixelSuche tab';
 
     const title = document.createElement('span');
     title.className = 'tab-title';
