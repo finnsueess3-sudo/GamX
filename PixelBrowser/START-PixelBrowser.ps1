@@ -8,7 +8,7 @@ if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
 }
 
 if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules'))) {
-    Write-Host 'Installing PixelBrowser dependencies for the first start...' -ForegroundColor Cyan
+    Write-Host 'Installing PixelSuche dependencies for the first start...' -ForegroundColor Cyan
     npm install
     if ($LASTEXITCODE -ne 0) {
         Write-Host 'Dependency installation failed.' -ForegroundColor Red
@@ -19,6 +19,6 @@ if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'node_modules'))) {
 
 npm start
 if ($LASTEXITCODE -ne 0) {
-    Write-Host 'PixelBrowser closed with an error.' -ForegroundColor Red
+    Write-Host 'PixelSuche closed with an error.' -ForegroundColor Red
     Read-Host 'Press Enter to close'
 }
