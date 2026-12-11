@@ -1,6 +1,6 @@
-# PixelBrowser — Portable Windows EXE
+# PixelSuche — Portable Windows EXE
 
-This project is configured to produce a portable Windows 10/11 x64 executable. The portable build does not require an installation on the target PC. Steam, Outlook and GeForce NOW remain web integrations inside PixelBrowser and still require internet access and their respective accounts.
+This project is configured to produce a portable Windows 10/11 x64 executable. The portable build does not require an installation on the target PC. Steam, Outlook and GeForce NOW remain web integrations inside PixelSuche and still require internet access and their respective accounts.
 
 ## Build without installing Node.js or npm on your PC
 
@@ -8,10 +8,10 @@ The included GitHub Actions workflow builds the EXE on a hosted Windows runner:
 
 1. Create a new GitHub repository and upload the contents of this folder to its `main` branch.
 2. Open the repository's **Actions** tab.
-3. Select **Build PixelBrowser Portable EXE**.
+3. Select **Build PixelSuche Portable EXE**.
 4. Choose **Run workflow** if it has not started automatically after upload.
-5. When the run is complete, open it and download the artifact **PixelBrowser-Portable-Windows-x64**.
-6. Extract the artifact ZIP and double-click `PixelBrowser 1.6.0.exe`.
+5. When the run is complete, open it and download the artifact **PixelSuche-Portable-Windows-x64**.
+6. Extract the artifact ZIP and double-click `PixelSuche 1.6.0.exe`.
 
 No npm, Node.js, PowerShell script, or compiler is needed on the PC that runs the finished EXE. GitHub performs the one-time build. A GitHub account is required to use GitHub Actions.
 
