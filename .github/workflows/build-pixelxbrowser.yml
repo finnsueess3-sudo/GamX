@@ -1,5 +1,5 @@
 
-name: Build PixelSuche Portable EXE
+name: Build PixelXBrowser Portable EXE
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
       - main
     paths:
       - "PixelBrowser/**"
-      - ".github/workflows/build-pixelsuche.yml"
+      - ".github/workflows/build-pixelxbrowser.yml"
 
 jobs:
   build:
@@ -35,6 +35,6 @@ jobs:
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: PixelSuche-Portable-Windows-x64
+          name: PixelXBrowser-Portable-Windows-x64
           path: PixelBrowser/release/*.exe
           if-no-files-found: error

@@ -76,7 +76,7 @@ app.commandLine.appendSwitch(
   'HardwareMediaKeyHandling'
 );
 
-app.setAppUserModelId('studio.finnterprise.pixelsuche');
+app.setAppUserModelId('studio.finnterprise.pixelxbrowser');
 
 app.setPath(
   'userData',
@@ -161,7 +161,7 @@ async function confirmOpenSteamApp(protocolUrl) {
     title: 'Open Steam desktop app?',
     message: 'This link needs the Steam desktop application.',
     detail:
-      'PixelSuche can show the Steam Store and Community websites. Installing or launching PC games still requires the Steam desktop app and the game files on this computer.'
+      'PixelXBrowser can show the Steam Store and Community websites. Installing or launching PC games still requires the Steam desktop app and the game files on this computer.'
   });
 
   if (result.response !== 0) return false;
@@ -217,7 +217,7 @@ function launchService(serviceId) {
 
   mainWindow?.webContents.send(
     'browser:notice',
-    `${service.label} opened in PixelSuche.`
+    `${service.label} opened in PixelXBrowser.`
   );
 
   return true;
@@ -511,10 +511,10 @@ async function importBookmarks() {
 
 async function exportBookmarks() {
   const result = await dialog.showSaveDialog(mainWindow, {
-    title: 'Export PixelSuche bookmarks',
+    title: 'Export PixelXBrowser bookmarks',
     defaultPath: path.join(
       app.getPath('documents'),
-      'PixelSuche-Favorites.html'
+      'PixelXBrowser-Favorites.html'
     ),
     filters: [
       { name: 'HTML bookmarks', extensions: ['html'] }
@@ -542,7 +542,7 @@ async function exportBookmarks() {
   const html =
     `<!DOCTYPE NETSCAPE-Bookmark-file-1>\n` +
     `<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n` +
-    `<TITLE>PixelSuche Bookmarks</TITLE>\n` +
+    `<TITLE>PixelXBrowser Bookmarks</TITLE>\n` +
     `<H1>Bookmarks</H1>\n` +
     `<DL><p>\n${entries}\n</DL><p>\n`;
 
@@ -1181,12 +1181,12 @@ function launchGeForceNow() {
 
   mainWindow.webContents.send(
     'browser:notice',
-    'GeForce NOW opened in a PixelSuche tab.'
+    'GeForce NOW opened in a PixelXBrowser tab.'
   );
 
   return {
     launched: true,
-    method: 'pixelsuche-tab'
+    method: 'pixelxbrowser-tab'
   };
 }
 
@@ -1346,7 +1346,7 @@ function installApplicationMenu() {
         },
         { type: 'separator' },
         {
-          label: 'Quit PixelSuche',
+          label: 'Quit PixelXBrowser',
           accelerator: 'Alt+F4',
           click: () => app.quit()
         }
@@ -1432,7 +1432,7 @@ function installApplicationMenu() {
           click: () => setGameMode(!isGameMode, true)
         },
         {
-          label: 'Open GeForce NOW in PixelSuche',
+          label: 'Open GeForce NOW in PixelXBrowser',
           click: launchGeForceNow
         }
       ]
@@ -1490,7 +1490,7 @@ function createMainWindow() {
     icon: path.join(
       __dirname,
       'assets',
-      'pixelsuche-icon.ico'
+      'pixelbrowser-icon.ico'
     ),
 
     webPreferences: {
@@ -1821,7 +1821,7 @@ ipcMain.on('browser:layout-ready', () => {
 });
 
 // ============================================
-// START PixelSuche
+// START PixelXBrowser
 // ============================================
 
 app.whenReady().then(async () => {
